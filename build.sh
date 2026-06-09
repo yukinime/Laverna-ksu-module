@@ -115,10 +115,19 @@ fi
 
 printf "  [${C_CYAN}+${C_RESET}] compressing payload zip module..... "
 
-WIN_PWD=$(pwd -W)
+# Hapus file zip lama jika masih nyangkut
+rm -f "$ZIP_NAME"
 
-powershell.exe -NoProfile -Command \
-"Compress-Archive -Path '$WIN_PWD\\$BUILD_DIR\\*' -DestinationPath '$WIN_PWD\\$ZIP_NAME' -Force"
+# FIX: Gunakan utilitas ZIP native linux jika tersedia, atau gunakan .NET class via powershell
+if command -v zip >/dev/null 2>&1; then
+    cd "$BUILD_DIR" || exit 1
+    zip -r9q "../$ZIP_NAME" .
+    cd ..
+else
+    WIN_PWD=$(pwd -W 2>/dev/null || pwd)
+    powershell.exe -NoProfile -Command \
+    "Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::CreateFromDirectory('${WIN_PWD}/${BUILD_DIR}', '${WIN_PWD}/${ZIP_NAME}')"
+fi
 
 printf "done\n\n"
 
