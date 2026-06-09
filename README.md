@@ -1,114 +1,115 @@
 # 👻 Laverna Specter
 
-> Ghost Engine for Android 10 — Advanced Runtime Environment Layer for KernelSU with SusFS Integration.
+> Advanced Android Runtime Environment Simulation Framework for Authorized Security Assessment and Research.
 
-![Platform](https://img.shields.io/badge/Android-10-green)
+![Android](https://img.shields.io/badge/Android-10-green)
+![KernelSU](https://img.shields.io/badge/Root-KernelSU-red)
 ![Architecture](https://img.shields.io/badge/Architecture-arm64--v8a-blue)
-![Root](https://img.shields.io/badge/Root-KernelSU-red)
-![License](https://img.shields.io/badge/Status-Experimental-orange)
+![Status](https://img.shields.io/badge/Status-Research-orange)
 
 ---
 
-## 📖 Overview
+## Overview
 
-**Laverna Specter** is a KernelSU module designed to provide a lightweight runtime engine for Android 10 devices. It integrates several low-level components to prepare and manage system environments during the boot process while maintaining compatibility with modern KernelSU-based setups.
+**Laverna Specter** is an advanced KernelSU module designed to assist security professionals, mobile researchers, and authorized penetration testers in evaluating how Android applications behave across diverse device environments.
 
-This project focuses on:
+The framework provides a modular runtime engine capable of dynamically adapting system characteristics during controlled assessments, enabling realistic testing scenarios without requiring large collections of physical devices.
 
-* Native executable deployment using C++.
-* Early boot initialization.
-* SusFS-aware runtime behavior.
-* Modular packaging for KernelSU.
-* Developer-friendly build workflow using Android NDK.
+Laverna Specter was built to support:
 
----
-
-## ✨ Features
-
-* ⚙️ Native ARM64 executables built with Android NDK.
-* 🚀 Optimized for Android 10 environments.
-* 🔒 Designed for KernelSU deployments.
-* 🧩 SusFS-aware integration.
-* 📦 Automated module packaging.
-* 🔧 Incremental versioning system.
-* 🏗 Clean and maintainable project structure.
+* Authorized mobile application security assessments.
+* Device variability and compatibility research.
+* Fraud-resilience validation in controlled environments.
+* Red team simulation exercises with explicit authorization.
+* Mobile threat research and defensive testing.
 
 ---
 
-## 🏗 Project Structure
+## Why Laverna Specter?
 
-```text
-Laverna/
-├── build.sh
-├── customize.sh
-├── laverna_postfs.cpp
-├── laverna_svc.cpp
-├── laverna_susfs.cpp
-├── laverna_utils.h
-├── laverna_prop.h
-├── jni/
-│   ├── Android.mk
-│   └── Application.mk
-└── README.md
-```
+Modern Android applications increasingly rely on environmental signals such as device characteristics, system configurations, and execution contexts when implementing security controls.
 
-### Components
+Security teams often face challenges when validating whether those controls behave consistently across multiple environments.
 
-#### `laverna_postfs`
+Laverna Specter helps researchers answer questions such as:
 
-Executed during the early boot stage.
+* Does the application behave consistently across different device profiles?
+* Are defensive mechanisms overly sensitive to environmental changes?
+* Can legitimate users be affected by inaccurate environmental assumptions?
+* How resilient are security controls under authorized simulation scenarios?
+
+---
+
+## Core Components
+
+### laverna_postfs
+
+Early boot initialization component responsible for preparing the runtime environment.
 
 Responsibilities:
 
-* Environment initialization.
-* Early runtime preparation.
+* Environment preparation.
 * Configuration loading.
+* Runtime initialization.
+* Early execution tasks.
 
 ---
 
-#### `laverna_svc`
+### laverna_svc
 
-Background service component.
+Persistent service layer responsible for orchestration during runtime.
 
 Responsibilities:
 
+* Service coordination.
 * Runtime management.
-* Service orchestration.
-* Internal task coordination.
+* Background task execution.
+* State synchronization.
 
 ---
 
-#### `laverna_susfs`
+### laverna_susfs
 
-SusFS integration component.
+Filesystem-aware component designed for environments utilizing SusFS-enabled kernels.
 
 Responsibilities:
 
 * SusFS interaction.
-* Runtime synchronization.
-* Filesystem-related operations.
+* Filesystem synchronization.
+* Runtime consistency.
+* Environment support operations.
 
 ---
 
-## ⚠️ Compatibility
+## Intended Use Cases
 
-### Supported
+Laverna Specter is intended exclusively for:
 
-* Android 10 (API 29)
-* ARM64 (`arm64-v8a`)
-* KernelSU environments
-* SusFS-enabled kernels
-
-### Not Officially Tested
-
-* Android 11+
-* Magisk
-* APatch
-* Non-SusFS kernels
+* Authorized penetration testing engagements.
+* Internal red team operations.
+* Security validation laboratories.
+* Mobile application hardening research.
+* Academic and educational security studies.
+* Defensive control evaluation.
 
 ---
 
-## 🔨 Build Requirements
+## Ethical Use Policy
+
+Laverna Specter is designed for use only in environments where explicit authorization has been granted.
+
+Users must ensure that testing activities comply with:
+
+* Applicable laws and regulations.
+* Organizational policies.
+* Customer agreements and engagement scopes.
+* Platform terms and conditions.
+
+Unauthorized use against third-party systems, services, or applications is strictly discouraged.
+
+---
+
+## Build Requirements
 
 ### Windows
 
@@ -119,147 +120,69 @@ Responsibilities:
 ### Linux
 
 * Android NDK
-* zip utility
 * bash
+* zip
 
 ---
 
-## 📦 Building
-
-### Clone Repository
+## Building
 
 ```bash
-git clone https://github.com/yukinime/Laverna-ksu-module.git
+git clone https://github.com/yukinime/laverna-ksu-module.git
 cd laverna
-```
-
-### Compile
-
-```bash
 bash build.sh
 ```
 
-The build system will automatically:
-
-1. Clean previous builds.
-2. Compile native binaries.
-3. Generate module metadata.
-4. Package installer assets.
-5. Produce the final flashable ZIP.
+After a successful build, a flashable KernelSU package will be generated automatically.
 
 ---
 
-## 📁 Build Output
-
-After a successful build:
+## Architecture
 
 ```text
-Laverna-Specter_vXX-susfs-release.zip
-```
-
-will be generated in the project root.
-
----
-
-## 🧪 Manual Native Build
-
-For developers who prefer direct NDK compilation:
-
-```bash
-/c/ndk/android-ndk-r27d/ndk-build.cmd \
-NDK_PROJECT_PATH=. \
-APP_BUILD_SCRIPT=./jni/Android.mk \
-NDK_APPLICATION_MK=./jni/Application.mk \
-APP_CPPFLAGS="-std=c++17 -Wall -Wextra -O3 -fexceptions -frtti"
+Laverna Specter
+│
+├─ Early Initialization
+│   └─ laverna_postfs
+│
+├─ Runtime Services
+│   └─ laverna_svc
+│
+└─ Filesystem Support
+    └─ laverna_susfs
 ```
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions are welcome.
+Contributions from the security research community are welcome.
 
 Please ensure that:
 
-* Code follows existing conventions.
 * Changes are documented.
-* Build scripts remain cross-platform whenever possible.
-* Pull requests include clear descriptions of modifications.
-
-### Development Workflow
-
-1. Fork the repository.
-2. Create a feature branch.
-
-```bash
-git checkout -b feature/your-feature
-```
-
-3. Commit your changes.
-
-```bash
-git commit -m "Add: description of feature"
-```
-
-4. Push to your fork.
-
-```bash
-git push origin feature/your-feature
-```
-
-5. Open a Pull Request.
+* Code quality is maintained.
+* Pull requests clearly describe the intended improvements.
+* Contributions align with the ethical use policy.
 
 ---
 
-## 📝 Coding Guidelines
+## Disclaimer
 
-### C++
+This project is provided solely for research, defensive security validation, and authorized assessment activities.
 
-* Prefer modern C++17 practices.
-* Keep native components modular.
-* Avoid unnecessary dependencies.
-* Handle failures gracefully.
-* Preserve backward compatibility whenever feasible.
+The authors and contributors assume no responsibility for misuse, unauthorized deployments, or activities that violate applicable laws, regulations, contractual obligations, or third-party policies.
 
-### Shell Scripts
-
-* Use defensive scripting.
-* Validate inputs.
-* Fail early with descriptive errors.
-* Maintain readability.
+By using this software, you acknowledge that you are solely responsible for ensuring that your activities are properly authorized.
 
 ---
 
-## 🛡 Disclaimer
+## Credits
 
-This software is provided for research, development, and educational purposes.
+* Whxdev
+* Amlabs
+* apex-coder
 
-Users are responsible for ensuring that deployment, testing, and usage comply with applicable laws, regulations, device policies, and third-party terms of service.
+Special thanks to the Android security and KernelSU communities whose continued innovation inspires projects such as this.
 
-The authors and contributors assume no liability for damages, data loss, device instability, or other consequences arising from the use of this project.
-
----
-
-## 👥 Credits
-
-* **Whxdev**
-* **Amlabs**
-* **apex-coder**
-
-Special thanks to the KernelSU and open-source Android development communities for their continued innovation and collaboration.
-
----
-
-## 📄 License
-
-Choose an appropriate license before public release.
-
-Recommended options:
-
-* MIT License
-* Apache License 2.0
-* GPLv3
-
----
-
-> "Build responsibly. Document thoroughly. Contribute openly."
+> "Security research is most valuable when it strengthens defenses and improves resilience."
